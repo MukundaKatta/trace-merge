@@ -1,0 +1,5 @@
+{"ts": 1779638601.400, "session_id": "w2", "kind": "session_open", "msg": "worker2 starting"}
+{"ts": 1779638601.700, "session_id": "w2", "kind": "tool_ok", "tool": "search", "msg": "fetched 25 results"}
+{"ts": 1779638603.500, "session_id": "w2", "kind": "tool_denied", "tool": "fetch_url", "error": "host not in allowlist"}
+{"ts": 1779638604.100, "session_id": "w2", "kind": "tool_ok", "tool": "summarize", "msg": "summary ready"}
+{"ts": 1779638604.900, "session_id": "w2", "kind": "session_close", "msg": "worker2 done"}

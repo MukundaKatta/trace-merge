@@ -1,0 +1,4 @@
+{"ts": 1779638601.300, "session_id": "w1", "kind": "session_open", "msg": "worker1 starting"}
+{"ts": 1779638601.450, "session_id": "w1", "kind": "tool_ok", "tool": "search", "msg": "fetched 10 results"}
+{"ts": 1779638602.100, "session_id": "w1", "kind": "tool_ok", "tool": "summarize", "msg": "summary ready"}
+{"ts": 1779638602.800, "session_id": "w1", "kind": "session_close", "msg": "worker1 done"}

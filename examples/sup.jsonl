@@ -1,0 +1,4 @@
+{"ts": 1779638601.000, "session_id": "orch-1", "kind": "session_open", "msg": "supervisor starting"}
+{"ts": 1779638601.050, "session_id": "orch-1", "kind": "tool_ok", "tool": "spawn_worker", "msg": "spawned worker1"}
+{"ts": 1779638601.100, "session_id": "orch-1", "kind": "tool_ok", "tool": "spawn_worker", "msg": "spawned worker2"}
+{"ts": 1779638605.200, "session_id": "orch-1", "kind": "session_close", "msg": "all workers reported"}
