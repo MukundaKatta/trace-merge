@@ -6,7 +6,7 @@ import json
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Iterator, Sequence
+from typing import Any, Iterator, Sequence
 
 
 # Order matters: when ts_key is auto-detected we try these in order on the first event.
@@ -112,9 +112,7 @@ def _iter_jsonl(path: Path) -> Iterator[tuple[int, dict[str, Any]]]:
             try:
                 obj = json.loads(line)
             except json.JSONDecodeError as e:
-                raise TraceMergeError(
-                    f"{path}:{lineno}: invalid JSON: {e.msg}"
-                ) from e
+                raise TraceMergeError(f"{path}:{lineno}: invalid JSON: {e.msg}") from e
             if not isinstance(obj, dict):
                 raise TraceMergeError(
                     f"{path}:{lineno}: expected JSON object, got {type(obj).__name__}"

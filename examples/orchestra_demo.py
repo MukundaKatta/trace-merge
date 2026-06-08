@@ -6,7 +6,6 @@ Run from the repo root:
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from trace_merge import lane_summary, merge_traces, render_gantt

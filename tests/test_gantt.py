@@ -21,8 +21,8 @@ def test_each_lane_gets_a_bar(tmp_path: Path) -> None:
     merged = merge_traces([sup, w1])
     chart = render_gantt(merged, width=40)
     lines = chart.splitlines()
-    sup_line = next(l for l in lines if l.startswith("supervisor"))
-    w1_line = next(l for l in lines if l.startswith("worker1"))
+    sup_line = next(line for line in lines if line.startswith("supervisor"))
+    w1_line = next(line for line in lines if line.startswith("worker1"))
     assert "=" in sup_line and ">" in sup_line
     assert "=" in w1_line and ">" in w1_line
 
@@ -37,8 +37,8 @@ def test_bar_starts_at_lane_first_event_offset(tmp_path: Path) -> None:
     merged = merge_traces([a, b])
     chart = render_gantt(merged, width=22)
     lines = chart.splitlines()
-    a_line = next(l for l in lines if l.startswith("a"))
-    b_line = next(l for l in lines if l.startswith("b"))
+    a_line = next(line for line in lines if line.startswith("a"))
+    b_line = next(line for line in lines if line.startswith("b"))
 
     # b's bar should appear to the right of a's. We compare the index of the
     # first `=` after the lane label/axis bar.
@@ -99,7 +99,7 @@ def test_label_width_padding_aligns_bars(tmp_path: Path) -> None:
 
     chart = render_gantt(merge_traces([short, long_name]))
     lines = chart.splitlines()
-    s_line = next(l for l in lines if l.startswith("s "))
-    long_line = next(l for l in lines if l.startswith("supervisor_alpha"))
+    s_line = next(line for line in lines if line.startswith("s "))
+    long_line = next(line for line in lines if line.startswith("supervisor_alpha"))
     # Both should have their `|` axis bar in the same column.
     assert s_line.index("|") == long_line.index("|")
